@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimal typographic pricing table</title>
+  <meta name="description" content="A quiet, typographic pricing table built from serif type, hairline rules and generous whitespace. No cards, no shadows, just clear plans. Plain HTML and CSS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-min" aria-labelledby="pt-min-title">
+      <header class="pt-min__head">
+        <p class="pt-min__over">Pricing</p>
+        <h1 id="pt-min-title" class="pt-min__title">Write more. <em>Worry less.</em></h1>
+        <p class="pt-min__lede">A publishing home for essays and newsletters. No ads, no algorithms, no long contracts.</p>
+      </header>
+
+      <ol class="pt-min__plans">
+        <li class="pt-min__plan">
+          <h2 class="pt-min__name">Reader</h2>
+          <p class="pt-min__desc">Follow writers you like and keep a reading list.</p>
+          <ul class="pt-min__list">
+            <li>Unlimited follows</li>
+            <li>Saved highlights</li>
+            <li>Comments</li>
+          </ul>
+          <p class="pt-min__price"><span class="pt-min__amount">Free</span></p>
+          <a class="pt-min__link" href="#plan-reader">Join<span class="pt-min__sr"> as a Reader</span> <span aria-hidden="true">&rarr;</span></a>
+        </li>
+
+        <li class="pt-min__plan pt-min__plan--mark">
+          <h2 class="pt-min__name">Writer <span class="pt-min__note">recommended</span></h2>
+          <p class="pt-min__desc">Publish on your own domain and grow a paid audience.</p>
+          <ul class="pt-min__list">
+            <li>Custom domain</li>
+            <li>Paid subscriptions</li>
+            <li>Email newsletters</li>
+          </ul>
+          <p class="pt-min__price"><span class="pt-min__amount">$8</span> <span class="pt-min__per">a month</span></p>
+          <a class="pt-min__link" href="#plan-writer">Start writing<span class="pt-min__sr"> on the Writer plan</span> <span aria-hidden="true">&rarr;</span></a>
+        </li>
+
+        <li class="pt-min__plan">
+          <h2 class="pt-min__name">Publication</h2>
+          <p class="pt-min__desc">A shared masthead for editors, contributors and sections.</p>
+          <ul class="pt-min__list">
+            <li>10 contributor seats</li>
+            <li>Editorial workflow</li>
+            <li>Audience analytics</li>
+          </ul>
+          <p class="pt-min__price"><span class="pt-min__amount">$24</span> <span class="pt-min__per">a month</span></p>
+          <a class="pt-min__link" href="#plan-publication">Start a publication <span aria-hidden="true">&rarr;</span></a>
+        </li>
+      </ol>
+
+      <p class="pt-min__foot">Writers keep 95% of subscription revenue on every plan. Card fees apply.</p>
+    </section>
+    <!-- snippet:end -->
+  </main>
+</body>
+</html>

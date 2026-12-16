@@ -1,0 +1,195 @@
+/* Minimal typographic pricing table
+   Serif type, hairline rules and whitespace. Uses system fonts only. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fbfaf7;
+  color: #1a1917;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  line-height: 1.55;
+}
+
+.pt-min {
+  --pt-ink: #1a1917;
+  --pt-soft: #5f5b54;
+  --pt-rule: #1a1917;
+  --pt-hair: #d9d5cc;
+  --pt-mark: #9a3412;
+
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 6.5rem) 1.5rem;
+  color: var(--pt-ink);
+}
+
+.pt-min__head {
+  max-width: 36rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.pt-min__over {
+  margin: 0 0 1.25rem;
+  color: var(--pt-soft);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pt-min__title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pt-min__title em {
+  color: var(--pt-mark);
+}
+
+.pt-min__lede {
+  margin: 0;
+  color: var(--pt-soft);
+  font-size: 1.1875rem;
+}
+
+.pt-min__plans {
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--pt-rule);
+  list-style: none;
+}
+
+.pt-min__plan {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--pt-hair);
+}
+
+@media (min-width: 48rem) {
+  .pt-min__plan {
+    grid-template-columns: 11rem 1fr 7rem 10.5rem;
+    grid-template-areas:
+      "name desc price link"
+      "name list price link";
+    column-gap: 2rem;
+    row-gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .pt-min__name { grid-area: name; }
+  .pt-min__desc { grid-area: desc; }
+  .pt-min__list { grid-area: list; }
+  .pt-min__price { grid-area: price; text-align: right; }
+  .pt-min__link { grid-area: link; justify-self: end; }
+}
+
+.pt-min__name {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.pt-min__note {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--pt-mark);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.pt-min__desc {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.pt-min__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--pt-soft);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+
+.pt-min__list li:not(:last-child)::after {
+  content: ",";
+}
+
+.pt-min__price {
+  margin: 0;
+}
+
+.pt-min__amount {
+  font-size: 2.25rem;
+  font-variant-numeric: oldstyle-nums;
+  line-height: 1;
+}
+
+.pt-min__per {
+  display: block;
+  color: var(--pt-soft);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.pt-min__link {
+  justify-self: start;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid currentcolor;
+  color: var(--pt-ink);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pt-min__link:hover {
+  color: var(--pt-mark);
+}
+
+.pt-min__link:focus-visible {
+  outline: 2px solid var(--pt-mark);
+  outline-offset: 4px;
+}
+
+.pt-min__plan--mark .pt-min__link {
+  color: var(--pt-mark);
+}
+
+.pt-min__foot {
+  margin: 2rem 0 0;
+  color: var(--pt-soft);
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.pt-min__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-min__link {
+    transition: none;
+  }
+}
