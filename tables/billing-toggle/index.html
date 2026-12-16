@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly and yearly billing toggle pricing table</title>
+  <meta name="description" content="Pricing table with an accessible monthly and yearly billing toggle, live price updates announced to screen readers and a savings badge. HTML, CSS and a few lines of vanilla JS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-bill" aria-labelledby="pt-bill-title" data-billing="monthly">
+      <header class="pt-bill__intro">
+        <h1 id="pt-bill-title" class="pt-bill__title">Simple pricing, billed your way</h1>
+        <p class="pt-bill__lede">Pay monthly for flexibility or yearly and save 20% on every plan.</p>
+
+        <!-- The switch is hidden until script.js runs, so monthly prices always show without JS. -->
+        <fieldset class="pt-bill__switch" hidden>
+          <legend class="pt-bill__sr">Billing period</legend>
+          <input class="pt-bill__radio" type="radio" name="pt-bill-period" id="pt-bill-monthly" value="monthly" checked>
+          <label class="pt-bill__option" for="pt-bill-monthly">Monthly</label>
+          <input class="pt-bill__radio" type="radio" name="pt-bill-period" id="pt-bill-yearly" value="yearly">
+          <label class="pt-bill__option" for="pt-bill-yearly">Yearly <span class="pt-bill__save">Save 20%</span></label>
+        </fieldset>
+        <p class="pt-bill__sr" aria-live="polite" data-billing-status></p>
+      </header>
+
+      <div class="pt-bill__plans">
+        <article class="pt-bill__plan" aria-labelledby="pt-bill-basic">
+          <h2 id="pt-bill-basic" class="pt-bill__name">Basic</h2>
+          <p class="pt-bill__desc">Everything a solo maker needs to launch.</p>
+          <p class="pt-bill__price">
+            <span class="pt-bill__amount" data-monthly="$12" data-yearly="$10">$12</span>
+            <span class="pt-bill__per">per month</span>
+          </p>
+          <p class="pt-bill__billed" data-monthly="Billed monthly" data-yearly="Billed $120 once a year">Billed monthly</p>
+          <ul class="pt-bill__list">
+            <li>3 websites</li>
+            <li>20 GB SSD storage</li>
+            <li>Free SSL certificates</li>
+            <li>Weekly backups</li>
+          </ul>
+          <a class="pt-bill__cta" href="#choose-basic">Choose Basic</a>
+        </article>
+
+        <article class="pt-bill__plan pt-bill__plan--pick" aria-labelledby="pt-bill-plus">
+          <p class="pt-bill__flag">Best value</p>
+          <h2 id="pt-bill-plus" class="pt-bill__name">Plus</h2>
+          <p class="pt-bill__desc">More room and speed for busy sites.</p>
+          <p class="pt-bill__price">
+            <span class="pt-bill__amount" data-monthly="$24" data-yearly="$19">$24</span>
+            <span class="pt-bill__per">per month</span>
+          </p>
+          <p class="pt-bill__billed" data-monthly="Billed monthly" data-yearly="Billed $228 once a year">Billed monthly</p>
+          <ul class="pt-bill__list">
+            <li>15 websites</li>
+            <li>100 GB SSD storage</li>
+            <li>Free SSL and CDN</li>
+            <li>Daily backups</li>
+            <li>Staging environment</li>
+          </ul>
+          <a class="pt-bill__cta pt-bill__cta--solid" href="#choose-plus">Choose Plus</a>
+        </article>
+
+        <article class="pt-bill__plan" aria-labelledby="pt-bill-team">
+          <h2 id="pt-bill-team" class="pt-bill__name">Team</h2>
+          <p class="pt-bill__desc">Shared access for studios and agencies.</p>
+          <p class="pt-bill__price">
+            <span class="pt-bill__amount" data-monthly="$48" data-yearly="$38">$48</span>
+            <span class="pt-bill__per">per month</span>
+          </p>
+          <p class="pt-bill__billed" data-monthly="Billed monthly" data-yearly="Billed $456 once a year">Billed monthly</p>
+          <ul class="pt-bill__list">
+            <li>Unlimited websites</li>
+            <li>300 GB SSD storage</li>
+            <li>5 team seats</li>
+            <li>Hourly backups</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="pt-bill__cta" href="#choose-team">Choose Team</a>
+        </article>
+      </div>
+    </section>
+    <!-- snippet:end -->
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

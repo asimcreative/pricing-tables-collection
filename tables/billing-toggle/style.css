@@ -1,0 +1,272 @@
+/* Monthly / yearly billing toggle pricing table
+   Copy with the markup between the snippet markers and script.js. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f8f6;
+  color: #12302b;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.pt-bill {
+  --pt-ink: #12302b;
+  --pt-muted: #4b6560;
+  --pt-card: #ffffff;
+  --pt-line: #d5e6e1;
+  --pt-accent: #0f766e;
+  --pt-accent-deep: #0b5550;
+  --pt-accent-soft: #dff3ee;
+  --pt-sun: #fbbf24;
+
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  color: var(--pt-ink);
+}
+
+.pt-bill__intro {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.pt-bill__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.875rem, 4vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pt-bill__lede {
+  margin: 0 auto 2rem;
+  max-width: 34rem;
+  color: var(--pt-muted);
+  font-size: 1.0625rem;
+}
+
+/* Segmented control built on native radio buttons */
+.pt-bill__switch {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.3rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 999px;
+  background: var(--pt-card);
+  box-shadow: 0 6px 20px -12px rgb(18 48 43 / 0.35);
+}
+
+.pt-bill__switch[hidden] {
+  display: none;
+}
+
+.pt-bill__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pt-bill__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  color: var(--pt-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.pt-bill__radio:checked + .pt-bill__option {
+  background: var(--pt-accent);
+  color: #fff;
+}
+
+.pt-bill__radio:focus-visible + .pt-bill__option {
+  outline: 3px solid var(--pt-sun);
+  outline-offset: 2px;
+}
+
+.pt-bill__save {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--pt-sun);
+  color: #3b2a00;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pt-bill__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem;
+}
+
+.pt-bill__plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem 1.75rem;
+  border: 1px solid var(--pt-line);
+  border-top: 6px solid var(--pt-line);
+  border-radius: 1rem;
+  background: var(--pt-card);
+}
+
+.pt-bill__plan--pick {
+  border-color: var(--pt-accent);
+  border-top-color: var(--pt-accent);
+  box-shadow: 0 30px 50px -30px rgb(15 118 110 / 0.55);
+}
+
+.pt-bill__flag {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  margin: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.4rem;
+  background: var(--pt-accent-soft);
+  color: var(--pt-accent-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pt-bill__name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.pt-bill__desc {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--pt-muted);
+  font-size: 0.9375rem;
+}
+
+.pt-bill__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.pt-bill__amount {
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-bill__per {
+  color: var(--pt-muted);
+}
+
+.pt-bill__billed {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--pt-accent-deep);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pt-bill__list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 2rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px dashed var(--pt-line);
+  list-style: none;
+}
+
+.pt-bill__list li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+/* Decorative tick: every item in this list is included */
+.pt-bill__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat,
+    var(--pt-accent);
+}
+
+.pt-bill__cta {
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--pt-accent);
+  border-radius: 0.65rem;
+  color: var(--pt-accent-deep);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pt-bill__cta:hover,
+.pt-bill__cta--solid {
+  background: var(--pt-accent);
+  color: #fff;
+}
+
+.pt-bill__cta--solid:hover {
+  border-color: var(--pt-accent-deep);
+  background: var(--pt-accent-deep);
+}
+
+.pt-bill__cta:focus-visible {
+  outline: 3px solid var(--pt-sun);
+  outline-offset: 3px;
+}
+
+/* Small fade when prices change */
+.pt-bill.is-switching .pt-bill__amount,
+.pt-bill.is-switching .pt-bill__billed {
+  animation: pt-bill-pop 0.35s ease;
+}
+
+@keyframes pt-bill-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.pt-bill__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-bill__option,
+  .pt-bill__cta {
+    transition: none;
+  }
+
+  .pt-bill.is-switching .pt-bill__amount,
+  .pt-bill.is-switching .pt-bill__billed {
+    animation: none;
+  }
+}
