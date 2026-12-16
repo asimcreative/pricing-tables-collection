@@ -1,0 +1,318 @@
+/* Pricing table with an Enterprise contact card and Talk to sales panel */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f3ef;
+  color: #18181b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.pt-ent {
+  --pt-ink: #18181b;
+  --pt-muted: #57534e;
+  --pt-paper: #ffffff;
+  --pt-line: #e7e2da;
+  --pt-violet: #6d28d9;
+  --pt-violet-deep: #4c1d95;
+  --pt-violet-soft: #ede9fe;
+  --pt-night: #17151f;
+
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  color: var(--pt-ink);
+}
+
+.pt-ent__intro {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 52rem) {
+  .pt-ent__intro {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 3rem;
+  }
+}
+
+.pt-ent__title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.pt-ent__lede {
+  margin: 0;
+  color: var(--pt-muted);
+  font-size: 1.0625rem;
+}
+
+.pt-ent__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.pt-ent__plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 1rem;
+  background: var(--pt-paper);
+}
+
+.pt-ent__plan--enterprise {
+  border-color: transparent;
+  background:
+    radial-gradient(22rem 14rem at 110% -20%, rgb(167 139 250 / 0.55), transparent 70%),
+    linear-gradient(160deg, #2e1065, var(--pt-night));
+  color: #f5f3ff;
+}
+
+.pt-ent__name {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.pt-ent__price {
+  margin: 0 0 1.25rem;
+  color: var(--pt-muted);
+}
+
+.pt-ent__plan--enterprise .pt-ent__price {
+  color: #c4b5fd;
+}
+
+.pt-ent__amount {
+  display: block;
+  color: var(--pt-ink);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.pt-ent__plan--enterprise .pt-ent__amount {
+  color: #fff;
+}
+
+.pt-ent__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--pt-line);
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.pt-ent__plan--enterprise .pt-ent__list {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.pt-ent__list li::before {
+  content: "\2713";
+  content: "\2713" / "";
+  display: inline-block;
+  width: 1.4rem;
+  color: var(--pt-violet);
+  font-weight: 700;
+}
+
+.pt-ent__plan--enterprise .pt-ent__list li::before {
+  color: #c4b5fd;
+}
+
+.pt-ent__btn {
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--pt-ink);
+  border-radius: 0.6rem;
+  color: var(--pt-ink);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pt-ent__btn:hover {
+  background: var(--pt-ink);
+  color: #fff;
+}
+
+.pt-ent__btn--solid {
+  border-color: var(--pt-violet);
+  background: var(--pt-violet);
+  color: #fff;
+}
+
+.pt-ent__btn--solid:hover {
+  border-color: var(--pt-violet-deep);
+  background: var(--pt-violet-deep);
+}
+
+.pt-ent__btn--light {
+  border-color: #fff;
+  background: #fff;
+  color: var(--pt-violet-deep);
+}
+
+.pt-ent__btn--light:hover {
+  background: var(--pt-violet-soft);
+  color: var(--pt-violet-deep);
+}
+
+.pt-ent__btn:focus-visible,
+.pt-ent__submit:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Talk to sales panel */
+.pt-ent__sales {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 1.25rem;
+  background: var(--pt-night);
+  color: #e9e7f2;
+  scroll-margin-top: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .pt-ent__sales {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+  }
+}
+
+.pt-ent__sales-title {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.pt-ent__pitch p {
+  margin: 0 0 1.75rem;
+  color: #c9c5d8;
+}
+
+.pt-ent__facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.pt-ent__facts div {
+  padding-left: 1rem;
+  border-left: 2px solid #8b5cf6;
+}
+
+.pt-ent__facts dt {
+  color: #a7a2bb;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pt-ent__facts dd {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.pt-ent__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  align-content: start;
+}
+
+.pt-ent__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.pt-ent__field--wide,
+.pt-ent__submit,
+.pt-ent__status {
+  grid-column: 1 / -1;
+}
+
+.pt-ent__field label {
+  color: #e9e7f2;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pt-ent__optional {
+  color: #a7a2bb;
+  font-weight: 400;
+}
+
+.pt-ent__field input,
+.pt-ent__field select,
+.pt-ent__field textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #3f3a52;
+  border-radius: 0.6rem;
+  background: #221f2d;
+  color: #fff;
+  font: inherit;
+}
+
+.pt-ent__field textarea {
+  resize: vertical;
+}
+
+.pt-ent__field input:focus-visible,
+.pt-ent__field select:focus-visible,
+.pt-ent__field textarea:focus-visible {
+  border-color: #a78bfa;
+  outline: 3px solid rgb(167 139 250 / 0.45);
+  outline-offset: 0;
+}
+
+.pt-ent__submit {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #8b5cf6;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pt-ent__submit:hover {
+  background: var(--pt-violet);
+}
+
+.pt-ent__status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-ent__btn,
+  .pt-ent__submit {
+    transition: none;
+  }
+}

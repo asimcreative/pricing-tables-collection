@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing table with enterprise contact card</title>
+  <meta name="description" content="Self-serve plans next to an Enterprise card that leads to a Talk to sales panel with an accessible demo contact form. HTML, CSS and a little vanilla JS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-ent" aria-labelledby="pt-ent-title">
+      <header class="pt-ent__intro">
+        <h1 id="pt-ent-title" class="pt-ent__title">Pricing for every stage</h1>
+        <p class="pt-ent__lede">Self-serve plans for teams that want to move today. A tailored agreement for organisations with security reviews, procurement and scale.</p>
+      </header>
+
+      <div class="pt-ent__plans">
+        <article class="pt-ent__plan" aria-labelledby="pt-ent-startup">
+          <h2 id="pt-ent-startup" class="pt-ent__name">Startup</h2>
+          <p class="pt-ent__price"><span class="pt-ent__amount">$49</span> per month</p>
+          <ul class="pt-ent__list">
+            <li>Up to 10 seats</li>
+            <li>25,000 API calls a month</li>
+            <li>Email support</li>
+          </ul>
+          <a class="pt-ent__btn" href="#buy-startup">Buy Startup</a>
+        </article>
+
+        <article class="pt-ent__plan" aria-labelledby="pt-ent-business">
+          <h2 id="pt-ent-business" class="pt-ent__name">Business</h2>
+          <p class="pt-ent__price"><span class="pt-ent__amount">$149</span> per month</p>
+          <ul class="pt-ent__list">
+            <li>Up to 50 seats</li>
+            <li>250,000 API calls a month</li>
+            <li>SSO and audit log</li>
+          </ul>
+          <a class="pt-ent__btn pt-ent__btn--solid" href="#buy-business">Buy Business</a>
+        </article>
+
+        <article class="pt-ent__plan pt-ent__plan--enterprise" aria-labelledby="pt-ent-enterprise">
+          <h2 id="pt-ent-enterprise" class="pt-ent__name">Enterprise</h2>
+          <p class="pt-ent__price"><span class="pt-ent__amount">Custom</span> annual agreement</p>
+          <ul class="pt-ent__list">
+            <li>Unlimited seats and usage</li>
+            <li>Private cloud or on-premise</li>
+            <li>99.99% uptime SLA</li>
+          </ul>
+          <a class="pt-ent__btn pt-ent__btn--light" href="#pt-ent-contact">Talk to sales</a>
+        </article>
+      </div>
+
+      <div class="pt-ent__sales" id="pt-ent-contact">
+        <div class="pt-ent__pitch">
+          <h2 class="pt-ent__sales-title">Talk to our sales team</h2>
+          <p>Tell us about your organisation and we will put together a plan, a security pack and a rollout timeline.</p>
+          <dl class="pt-ent__facts">
+            <div>
+              <dt>Reply time</dt>
+              <dd>1 business day</dd>
+            </div>
+            <div>
+              <dt>Security</dt>
+              <dd>SOC 2 report and DPA</dd>
+            </div>
+            <div>
+              <dt>Billing</dt>
+              <dd>Invoice, PO or wire</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Demo form: script.js shows a confirmation instead of sending data anywhere. -->
+        <form class="pt-ent__form" action="#pt-ent-contact" method="post" data-demo-form>
+          <div class="pt-ent__field">
+            <label for="pt-ent-name">Full name</label>
+            <input id="pt-ent-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="pt-ent__field">
+            <label for="pt-ent-email">Work email</label>
+            <input id="pt-ent-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="pt-ent__field pt-ent__field--wide">
+            <label for="pt-ent-size">Company size</label>
+            <select id="pt-ent-size" name="size" required>
+              <option value="">Choose one</option>
+              <option>50 to 200 people</option>
+              <option>200 to 1,000 people</option>
+              <option>More than 1,000 people</option>
+            </select>
+          </div>
+          <div class="pt-ent__field pt-ent__field--wide">
+            <label for="pt-ent-message">What do you need? <span class="pt-ent__optional">(optional)</span></label>
+            <textarea id="pt-ent-message" name="message" rows="3"></textarea>
+          </div>
+          <button class="pt-ent__submit" type="submit">Request a call</button>
+          <p class="pt-ent__status" role="status" data-form-status></p>
+        </form>
+      </div>
+    </section>
+    <!-- snippet:end -->
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
