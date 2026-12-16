@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "saas-three-tier",
+    "title": "SaaS three-tier",
+    "description": "Starter, Pro and Business cards with a highlighted Most popular plan, included and excluded features and clear calls to action.",
+    "tags": ["cards", "light"]
+  },
+  {
+    "slug": "billing-toggle",
+    "title": "Monthly / yearly toggle",
+    "description": "Accessible billing switch built on native radios. Prices swap from data attributes and the change is announced to screen readers.",
+    "tags": ["toggle", "javascript", "cards"]
+  },
+  {
+    "slug": "feature-comparison",
+    "title": "Feature comparison table",
+    "description": "A real data table with caption, grouped rows, sticky plan header, sticky feature column and a keyboard-scrollable region.",
+    "tags": ["table", "light"]
+  },
+  {
+    "slug": "currency-switch",
+    "title": "PKR / USD currency switch",
+    "description": "Switch between Pakistani rupees and US dollars. Numbers live in data attributes and are formatted with Intl.NumberFormat.",
+    "tags": ["toggle", "javascript", "cards"]
+  },
+  {
+    "slug": "enterprise-contact",
+    "title": "Enterprise contact card",
+    "description": "Self-serve plans beside a custom Enterprise card that leads to a Talk to sales panel with an accessible demo form.",
+    "tags": ["form", "javascript", "cards"]
+  },
+  {
+    "slug": "glassmorphism-dark",
+    "title": "Dark glassmorphism",
+    "description": "Frosted glass cards over drifting CSS gradient blobs, a glowing gradient border and a solid fallback without backdrop-filter.",
+    "tags": ["dark", "cards", "animated"]
+  },
+  {
+    "slug": "minimal-typographic",
+    "title": "Minimal typographic",
+    "description": "No cards and no shadows: serif type, hairline rules and whitespace in a calm row layout that stacks on phones.",
+    "tags": ["minimal", "light"]
+  },
+  {
+    "slug": "agency-packages",
+    "title": "Agency packages",
+    "description": "Fixed-price project packages with deliverables, a visual timeline bar and a featured package in deep green.",
+    "tags": ["services", "cards"]
+  },
+  {
+    "slug": "freelancer-hourly",
+    "title": "Freelancer hourly rates",
+    "description": "Hourly rate cards plus an estimator: choose a rate, drag the hours slider and the total updates in an output element.",
+    "tags": ["services", "javascript", "form"]
+  },
+  {
+    "slug": "neo-brutalist",
+    "title": "Neo-brutalist",
+    "description": "Thick borders, hard offset shadows, loud colours and a rotated sticker badge. Buttons press down on hover.",
+    "tags": ["bold", "cards"]
+  }
+]
