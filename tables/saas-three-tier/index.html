@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS three-tier pricing table</title>
+  <meta name="description" content="A clean three-tier SaaS pricing table with a highlighted Most popular plan, feature lists and clear calls to action. Plain HTML and CSS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-saas" aria-labelledby="pt-saas-title">
+      <header class="pt-saas__intro">
+        <p class="pt-saas__eyebrow">Pricing</p>
+        <h1 id="pt-saas-title" class="pt-saas__title">Plans that grow with your team</h1>
+        <p class="pt-saas__lede">Start free, upgrade when you need more. Every plan includes SSL, daily backups and a 14-day trial of Pro features.</p>
+      </header>
+
+      <ul class="pt-saas__plans">
+        <li class="pt-saas__plan">
+          <article aria-labelledby="pt-saas-starter">
+            <h2 id="pt-saas-starter" class="pt-saas__name">Starter</h2>
+            <p class="pt-saas__for">For side projects and trying things out.</p>
+            <p class="pt-saas__price"><span class="pt-saas__amount">$0</span> <span class="pt-saas__period">/ month</span></p>
+            <a class="pt-saas__cta" href="#signup-starter">Start for free</a>
+            <ul class="pt-saas__features">
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>1 project</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>2 GB storage</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Community support</li>
+              <li class="is-off"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg><span class="pt-saas__sr">Not included:</span> Custom domain</li>
+              <li class="is-off"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg><span class="pt-saas__sr">Not included:</span> Team roles</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="pt-saas__plan pt-saas__plan--featured">
+          <article aria-labelledby="pt-saas-pro">
+            <p class="pt-saas__badge">Most popular</p>
+            <h2 id="pt-saas-pro" class="pt-saas__name">Pro</h2>
+            <p class="pt-saas__for">For growing products with real users.</p>
+            <p class="pt-saas__price"><span class="pt-saas__amount">$29</span> <span class="pt-saas__period">/ month</span></p>
+            <a class="pt-saas__cta pt-saas__cta--primary" href="#signup-pro">Start 14-day trial</a>
+            <ul class="pt-saas__features">
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>10 projects</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>50 GB storage</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Priority email support</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Custom domain</li>
+              <li class="is-off"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg><span class="pt-saas__sr">Not included:</span> Team roles</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="pt-saas__plan">
+          <article aria-labelledby="pt-saas-business">
+            <h2 id="pt-saas-business" class="pt-saas__name">Business</h2>
+            <p class="pt-saas__for">For teams that need control and scale.</p>
+            <p class="pt-saas__price"><span class="pt-saas__amount">$79</span> <span class="pt-saas__period">/ month</span></p>
+            <a class="pt-saas__cta" href="#signup-business">Choose Business</a>
+            <ul class="pt-saas__features">
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Unlimited projects</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>500 GB storage</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Phone and chat support</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Custom domain</li>
+              <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Team roles and SSO</li>
+            </ul>
+          </article>
+        </li>
+      </ul>
+
+      <p class="pt-saas__note">Prices in USD, excluding tax. Cancel any time.</p>
+    </section>
+    <!-- snippet:end -->
+  </main>
+</body>
+</html>

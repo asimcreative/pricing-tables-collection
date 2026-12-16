@@ -1,0 +1,235 @@
+/* SaaS three-tier pricing table
+   Copy this file with the markup between the snippet markers.
+   Theme it by changing the custom properties on .pt-saas. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1c2033;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.pt-saas {
+  --pt-bg: #f6f7fb;
+  --pt-card: #ffffff;
+  --pt-text: #1c2033;
+  --pt-muted: #5a6075;
+  --pt-line: #e3e6ef;
+  --pt-accent: #4f46e5;
+  --pt-accent-dark: #3730a3;
+  --pt-accent-soft: #eef0ff;
+  --pt-radius: 1.25rem;
+
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  color: var(--pt-text);
+}
+
+.pt-saas__intro {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.pt-saas__eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--pt-accent-soft);
+  color: var(--pt-accent-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pt-saas__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pt-saas__lede {
+  margin: 0;
+  color: var(--pt-muted);
+  font-size: 1.0625rem;
+}
+
+.pt-saas__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-saas__plan > article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-card);
+  box-shadow: 0 1px 2px rgb(28 32 51 / 0.04), 0 8px 24px -12px rgb(28 32 51 / 0.12);
+}
+
+.pt-saas__plan--featured > article {
+  padding-block: 2.75rem;
+  border: 2px solid var(--pt-accent);
+  box-shadow: 0 24px 48px -20px rgb(79 70 229 / 0.45);
+}
+
+.pt-saas__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--pt-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.pt-saas__name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.pt-saas__for {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--pt-muted);
+  font-size: 0.9375rem;
+}
+
+.pt-saas__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0 0 1.5rem;
+}
+
+.pt-saas__amount {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pt-saas__period {
+  color: var(--pt-muted);
+}
+
+.pt-saas__cta {
+  display: block;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 0.75rem;
+  background: var(--pt-card);
+  color: var(--pt-text);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pt-saas__cta:hover {
+  border-color: var(--pt-accent);
+  background: var(--pt-accent-soft);
+}
+
+.pt-saas__cta--primary {
+  border-color: var(--pt-accent);
+  background: var(--pt-accent);
+  color: #fff;
+}
+
+.pt-saas__cta--primary:hover {
+  border-color: var(--pt-accent-dark);
+  background: var(--pt-accent-dark);
+}
+
+.pt-saas__cta:focus-visible {
+  outline: 3px solid var(--pt-accent);
+  outline-offset: 3px;
+}
+
+.pt-saas__features {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--pt-line);
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.pt-saas__features li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pt-saas__features svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.15rem;
+  border-radius: 50%;
+  background: var(--pt-accent-soft);
+  fill: none;
+  stroke: var(--pt-accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pt-saas__features .is-off {
+  color: var(--pt-muted);
+}
+
+.pt-saas__features .is-off svg {
+  background: #f0f1f5;
+  stroke: #8a8fa3;
+}
+
+.pt-saas__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pt-saas__note {
+  margin: 2.5rem 0 0;
+  color: var(--pt-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-saas__cta {
+    transition: none;
+  }
+}
