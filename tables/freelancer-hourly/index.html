@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelancer hourly rates pricing table with estimator</title>
+  <meta name="description" content="Hourly rate cards for a freelancer with an accessible project estimator: pick a rate, drag the hours slider and see the total update live. HTML, CSS and a little vanilla JS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-hourly" aria-labelledby="pt-hourly-title">
+      <header class="pt-hourly__head">
+        <svg class="pt-hourly__avatar" viewBox="0 0 96 96" role="img" aria-labelledby="pt-hourly-avatar-title">
+          <title id="pt-hourly-avatar-title">Illustrated portrait of a developer at a laptop</title>
+          <circle cx="48" cy="48" r="48" fill="#bae6fd"/>
+          <path d="M20 96c2-20 13-30 28-30s26 10 28 30z" fill="#0c4a6e"/>
+          <circle cx="48" cy="42" r="16" fill="#fcd9b8"/>
+          <path d="M31 40c0-12 8-19 17-19s17 7 17 19c-4-6-10-9-17-9s-13 3-17 9z" fill="#1e293b"/>
+          <rect x="28" y="72" width="40" height="22" rx="3" fill="#e2e8f0"/>
+          <circle cx="48" cy="83" r="3" fill="#0284c7"/>
+        </svg>
+        <div>
+          <p class="pt-hourly__status"><span class="pt-hourly__dot" aria-hidden="true"></span> Available from next Monday</p>
+          <h1 id="pt-hourly-title" class="pt-hourly__title">Hire me by the hour</h1>
+          <p class="pt-hourly__lede">Full-stack web development with Laravel, WordPress and JavaScript. Billed in 15-minute blocks with a weekly time report.</p>
+        </div>
+      </header>
+
+      <ul class="pt-hourly__rates">
+        <li class="pt-hourly__rate">
+          <h2 class="pt-hourly__name">Standard</h2>
+          <p class="pt-hourly__price"><span class="pt-hourly__amount">$35</span> per hour</p>
+          <p class="pt-hourly__desc">Weekday work, starts within two business days.</p>
+        </li>
+        <li class="pt-hourly__rate pt-hourly__rate--top">
+          <h2 class="pt-hourly__name">Retainer <span class="pt-hourly__pill">Best rate</span></h2>
+          <p class="pt-hourly__price"><span class="pt-hourly__amount">$30</span> per hour</p>
+          <p class="pt-hourly__desc">40 hours or more each month, reserved for you.</p>
+        </li>
+        <li class="pt-hourly__rate">
+          <h2 class="pt-hourly__name">Rush</h2>
+          <p class="pt-hourly__price"><span class="pt-hourly__amount">$55</span> per hour</p>
+          <p class="pt-hourly__desc">Starts within 24 hours, including weekends.</p>
+        </li>
+      </ul>
+
+      <!-- Estimator: hidden until script.js runs because it needs JS to calculate. -->
+      <section class="pt-hourly__calc" aria-labelledby="pt-hourly-calc-title" data-estimator hidden>
+        <h2 id="pt-hourly-calc-title" class="pt-hourly__calc-title">Estimate your project</h2>
+
+        <fieldset class="pt-hourly__choose">
+          <legend>Rate</legend>
+          <div class="pt-hourly__options">
+            <input type="radio" id="pt-hourly-standard" name="pt-hourly-rate" value="35" data-label="Standard" checked>
+            <label for="pt-hourly-standard">Standard <span>$35/h</span></label>
+            <input type="radio" id="pt-hourly-retainer" name="pt-hourly-rate" value="30" data-label="Retainer" data-min-hours="40">
+            <label for="pt-hourly-retainer">Retainer <span>$30/h</span></label>
+            <input type="radio" id="pt-hourly-rush" name="pt-hourly-rate" value="55" data-label="Rush">
+            <label for="pt-hourly-rush">Rush <span>$55/h</span></label>
+          </div>
+        </fieldset>
+
+        <div class="pt-hourly__slider">
+          <label for="pt-hourly-hours">Hours</label>
+          <input type="range" id="pt-hourly-hours" name="pt-hourly-hours" min="5" max="160" step="5" value="20" aria-describedby="pt-hourly-hint">
+          <p id="pt-hourly-hint" class="pt-hourly__hint">Use arrow keys to change by 5 hours. Retainer starts at 40 hours.</p>
+        </div>
+
+        <p class="pt-hourly__result">
+          <span class="pt-hourly__result-label">Estimated total</span>
+          <output class="pt-hourly__total" for="pt-hourly-hours pt-hourly-standard pt-hourly-retainer pt-hourly-rush" name="pt-hourly-total">$700</output>
+          <span class="pt-hourly__breakdown" data-breakdown>20 hours at the Standard rate</span>
+        </p>
+
+        <a class="pt-hourly__cta" href="#book-hours">Book these hours</a>
+      </section>
+      <p class="pt-hourly__fallback" data-estimator-fallback>Need an estimate? Multiply your hours by the rate above, or ask for a free quote.</p>
+    </section>
+    <!-- snippet:end -->
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

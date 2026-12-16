@@ -1,0 +1,344 @@
+/* Freelancer hourly rates with a project estimator */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f9fd;
+  color: #0b2236;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.pt-hourly {
+  --pt-ink: #0b2236;
+  --pt-muted: #4a5f72;
+  --pt-card: #ffffff;
+  --pt-line: #d6e6f2;
+  --pt-sky: #0369a1;
+  --pt-sky-deep: #0c4a6e;
+  --pt-sky-soft: #e0f2fe;
+  --pt-sun: #facc15;
+  --pt-sun-soft: #fef9c3;
+
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+  color: var(--pt-ink);
+}
+
+.pt-hourly__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.pt-hourly__avatar {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--pt-sun);
+}
+
+.pt-hourly__head > div {
+  flex: 1 1 20rem;
+}
+
+.pt-hourly__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pt-hourly__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: pt-hourly-pulse 2s ease-out infinite;
+}
+
+@keyframes pt-hourly-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(22 163 74 / 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 8px rgb(22 163 74 / 0);
+  }
+}
+
+.pt-hourly__title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.875rem, 4.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pt-hourly__lede {
+  margin: 0;
+  color: var(--pt-muted);
+}
+
+.pt-hourly__rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-hourly__rate {
+  padding: 1.5rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 1rem;
+  background: var(--pt-card);
+}
+
+.pt-hourly__rate--top {
+  border: 2px solid var(--pt-sky);
+  background: linear-gradient(180deg, var(--pt-sky-soft), var(--pt-card) 60%);
+}
+
+.pt-hourly__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.pt-hourly__pill {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--pt-sun);
+  color: #3f2d00;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pt-hourly__price {
+  margin: 0 0 0.35rem;
+  color: var(--pt-muted);
+}
+
+.pt-hourly__amount {
+  color: var(--pt-ink);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pt-hourly__desc {
+  margin: 0;
+  color: var(--pt-muted);
+  font-size: 0.9375rem;
+}
+
+/* Estimator panel */
+.pt-hourly__calc {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 1.25rem;
+  background: var(--pt-sky-deep);
+  color: #f0f9ff;
+}
+
+.pt-hourly__calc[hidden] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .pt-hourly__calc {
+    grid-template-columns: 1fr 17rem;
+    grid-template-areas:
+      "title result"
+      "choose result"
+      "slider cta";
+    column-gap: 2.5rem;
+  }
+
+  .pt-hourly__calc-title { grid-area: title; }
+  .pt-hourly__choose { grid-area: choose; }
+  .pt-hourly__slider { grid-area: slider; }
+  .pt-hourly__result { grid-area: result; }
+  .pt-hourly__cta { grid-area: cta; align-self: end; }
+}
+
+.pt-hourly__calc-title {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.pt-hourly__choose {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pt-hourly__choose legend,
+.pt-hourly__slider label {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: #bae6fd;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pt-hourly__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pt-hourly__options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pt-hourly__options label {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgb(186 230 253 / 0.4);
+  border-radius: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pt-hourly__options label span {
+  color: #bae6fd;
+  font-weight: 400;
+}
+
+.pt-hourly__options input:checked + label {
+  border-color: var(--pt-sun);
+  background: var(--pt-sun);
+  color: #2b1d00;
+}
+
+.pt-hourly__options input:checked + label span {
+  color: #4a3800;
+}
+
+.pt-hourly__options input:focus-visible + label {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.pt-hourly__slider label {
+  display: block;
+}
+
+.pt-hourly__slider input {
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--pt-sun);
+  cursor: pointer;
+}
+
+.pt-hourly__slider input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.pt-hourly__hint {
+  margin: 0.35rem 0 0;
+  color: #bae6fd;
+  font-size: 0.8125rem;
+}
+
+.pt-hourly__result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.08);
+  text-align: center;
+}
+
+.pt-hourly__result-label {
+  color: #bae6fd;
+  font-size: 0.875rem;
+}
+
+.pt-hourly__total {
+  display: block;
+  margin: 0.25rem 0;
+  color: var(--pt-sun);
+  font-size: clamp(2.5rem, 6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-hourly__breakdown {
+  color: #e0f2fe;
+  font-size: 0.9375rem;
+}
+
+.pt-hourly__cta {
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--pt-sun);
+  color: #2b1d00;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.pt-hourly__cta:hover {
+  background: #fde047;
+}
+
+.pt-hourly__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.pt-hourly__fallback {
+  margin: 0;
+  color: var(--pt-muted);
+  text-align: center;
+}
+
+.pt-hourly__fallback[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-hourly__dot {
+    animation: none;
+  }
+
+  .pt-hourly__options label,
+  .pt-hourly__cta {
+    transition: none;
+  }
+}
