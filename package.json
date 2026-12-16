@@ -8,7 +8,7 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "validate": "html-validate \"index.html\" \"tables/*/index.html\"",
-    "test": "npm run validate && node scripts/build.mjs --check && node --test"
+    "test": "npm run validate && node scripts/build.mjs --check && node --test \"test/*.test.mjs\""
   },
   "keywords": [
     "pricing-table",
