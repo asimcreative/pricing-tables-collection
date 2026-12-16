@@ -1,0 +1,306 @@
+/* PKR / USD currency switch pricing table
+   Prices are read from data-pkr and data-usd by script.js. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fbf6f3;
+  color: #2a1418;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.pt-cur {
+  --pt-wine: #4c0519;
+  --pt-rose: #9f1239;
+  --pt-rose-mid: #e11d48;
+  --pt-blush: #ffe4e6;
+  --pt-ink: #2a1418;
+  --pt-muted: #6b4f55;
+  --pt-card: #ffffff;
+  --pt-line: #f0dcdf;
+
+  color: var(--pt-ink);
+}
+
+.pt-cur__band {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem 8rem;
+  background:
+    radial-gradient(60rem 20rem at 85% -10%, rgb(244 63 94 / 0.45), transparent 60%),
+    radial-gradient(40rem 18rem at 0% 110%, rgb(251 113 133 / 0.25), transparent 60%),
+    linear-gradient(135deg, var(--pt-wine), #831843);
+  color: #fff;
+  text-align: center;
+}
+
+.pt-cur__intro {
+  max-width: 38rem;
+  margin: 0 auto 2rem;
+}
+
+.pt-cur__kicker {
+  margin: 0 0 0.5rem;
+  color: #fecdd3;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pt-cur__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.pt-cur__lede {
+  margin: 0;
+  color: #ffe4e6;
+  font-size: 1.0625rem;
+}
+
+.pt-cur__switch {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pt-cur__switch[hidden] {
+  display: none;
+}
+
+.pt-cur__legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.6rem;
+  color: #fecdd3;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pt-cur__choices {
+  display: inline-flex;
+  clear: both;
+  padding: 0.3rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.pt-cur__choices input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pt-cur__choices label {
+  min-width: 6.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pt-cur__choices input:checked + label {
+  background: #fff;
+  color: var(--pt-rose);
+}
+
+.pt-cur__choices input:focus-visible + label {
+  outline: 3px solid #fda4af;
+  outline-offset: 2px;
+}
+
+.pt-cur__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  max-width: 70rem;
+  margin: -5.5rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.pt-cur__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--pt-line);
+  border-radius: 1.25rem;
+  background: var(--pt-card);
+  box-shadow: 0 24px 40px -28px rgb(76 5 25 / 0.45);
+}
+
+.pt-cur__card--star {
+  border: 2px solid var(--pt-rose-mid);
+}
+
+.pt-cur__ribbon {
+  position: absolute;
+  top: 1.25rem;
+  right: -0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.9rem;
+  border-radius: 0.4rem 0 0 0.4rem;
+  background: var(--pt-rose);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pt-cur__ribbon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  border-top: 0.5rem solid var(--pt-wine);
+  border-right: 0.5rem solid transparent;
+}
+
+.pt-cur__name {
+  margin: 0 0 0.75rem;
+  color: var(--pt-rose);
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pt-cur__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.pt-cur__amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-cur__per {
+  color: var(--pt-muted);
+}
+
+.pt-cur__desc {
+  margin: 0.75rem 0 1.25rem;
+  color: var(--pt-muted);
+  font-size: 0.9375rem;
+}
+
+.pt-cur__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.pt-cur__list li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Decorative dot; every item listed is included in the plan */
+.pt-cur__list li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--pt-rose-mid);
+  box-shadow: 0 0 0 4px var(--pt-blush);
+}
+
+.pt-cur__cta {
+  margin-top: auto;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--pt-rose);
+  border-radius: 999px;
+  color: var(--pt-rose);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pt-cur__cta:hover,
+.pt-cur__cta--fill {
+  background: var(--pt-rose);
+  color: #fff;
+}
+
+.pt-cur__cta--fill:hover {
+  border-color: var(--pt-wine);
+  background: var(--pt-wine);
+}
+
+.pt-cur__cta:focus-visible {
+  outline: 3px solid var(--pt-rose-mid);
+  outline-offset: 3px;
+}
+
+.pt-cur__note {
+  max-width: 44rem;
+  margin: 2.5rem auto 0;
+  padding: 0 1.25rem clamp(2.5rem, 6vw, 4rem);
+  color: var(--pt-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.pt-cur__note code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--pt-blush);
+  color: var(--pt-wine);
+  font-size: 0.8125rem;
+}
+
+.pt-cur.is-changing .pt-cur__amount {
+  animation: pt-cur-in 0.3s ease;
+}
+
+@keyframes pt-cur-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.pt-cur__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-cur__choices label,
+  .pt-cur__cta {
+    transition: none;
+  }
+
+  .pt-cur.is-changing .pt-cur__amount {
+    animation: none;
+  }
+}

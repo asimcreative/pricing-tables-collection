@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PKR and USD currency switch pricing table</title>
+  <meta name="description" content="Pricing table with a PKR and USD currency switch. Prices live in data attributes and are formatted with Intl.NumberFormat for Pakistan and the US. Accessible, no dependencies.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-cur" aria-labelledby="pt-cur-title" data-currency="PKR">
+      <div class="pt-cur__band">
+        <header class="pt-cur__intro">
+          <p class="pt-cur__kicker">Website care plans</p>
+          <h1 id="pt-cur-title" class="pt-cur__title">Pay in rupees or dollars</h1>
+          <p class="pt-cur__lede">Local businesses pay in PKR through bank transfer or JazzCash. Overseas clients pay in USD by card.</p>
+        </header>
+
+        <!-- Shown by script.js. Without JS the PKR prices in the markup stay visible. -->
+        <fieldset class="pt-cur__switch" hidden>
+          <legend class="pt-cur__legend">Currency</legend>
+          <span class="pt-cur__choices">
+            <input type="radio" name="pt-cur-currency" id="pt-cur-pkr" value="PKR" checked>
+            <label for="pt-cur-pkr"><span aria-hidden="true">Rs</span> PKR</label>
+            <input type="radio" name="pt-cur-currency" id="pt-cur-usd" value="USD">
+            <label for="pt-cur-usd"><span aria-hidden="true">$</span> USD</label>
+          </span>
+        </fieldset>
+        <p class="pt-cur__sr" aria-live="polite" data-currency-status></p>
+      </div>
+
+      <div class="pt-cur__grid">
+        <article class="pt-cur__card" aria-labelledby="pt-cur-launch">
+          <h2 id="pt-cur-launch" class="pt-cur__name">Launch</h2>
+          <p class="pt-cur__price">
+            <span class="pt-cur__amount" data-pkr="4999" data-usd="18">Rs 4,999</span>
+            <span class="pt-cur__per">/ month</span>
+          </p>
+          <p class="pt-cur__desc">Keep a small business site safe, fast and up to date.</p>
+          <ul class="pt-cur__list">
+            <li>Monthly updates and security patches</li>
+            <li>Uptime monitoring</li>
+            <li>1 hour of content edits</li>
+            <li>WhatsApp support, 9 am to 6 pm</li>
+          </ul>
+          <a class="pt-cur__cta" href="#plan-launch">Choose Launch</a>
+        </article>
+
+        <article class="pt-cur__card pt-cur__card--star" aria-labelledby="pt-cur-grow">
+          <p class="pt-cur__ribbon">Most chosen</p>
+          <h2 id="pt-cur-grow" class="pt-cur__name">Grow</h2>
+          <p class="pt-cur__price">
+            <span class="pt-cur__amount" data-pkr="12999" data-usd="46">Rs 12,999</span>
+            <span class="pt-cur__per">/ month</span>
+          </p>
+          <p class="pt-cur__desc">For shops and service sites that change every week.</p>
+          <ul class="pt-cur__list">
+            <li>Everything in Launch</li>
+            <li>Daily off-site backups</li>
+            <li>4 hours of edits and fixes</li>
+            <li>Speed and SEO health report</li>
+          </ul>
+          <a class="pt-cur__cta pt-cur__cta--fill" href="#plan-grow">Choose Grow</a>
+        </article>
+
+        <article class="pt-cur__card" aria-labelledby="pt-cur-pro">
+          <h2 id="pt-cur-pro" class="pt-cur__name">Pro</h2>
+          <p class="pt-cur__price">
+            <span class="pt-cur__amount" data-pkr="29999" data-usd="107">Rs 29,999</span>
+            <span class="pt-cur__per">/ month</span>
+          </p>
+          <p class="pt-cur__desc">For stores where every hour of downtime costs sales.</p>
+          <ul class="pt-cur__list">
+            <li>Everything in Grow</li>
+            <li>10 hours of development</li>
+            <li>Staging site and code reviews</li>
+            <li>Same-day emergency fixes</li>
+          </ul>
+          <a class="pt-cur__cta" href="#plan-pro">Choose Pro</a>
+        </article>
+      </div>
+
+      <p class="pt-cur__note">USD prices are example values (roughly Rs 280 to the dollar). Change the <code>data-pkr</code> and <code>data-usd</code> attributes to set your own.</p>
+    </section>
+    <!-- snippet:end -->
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
