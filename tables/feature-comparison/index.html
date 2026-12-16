@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feature comparison pricing table</title>
+  <meta name="description" content="A detailed plan comparison table with a sticky header, sticky feature column, grouped rows and an accessible scroll region for small screens. Plain HTML and CSS.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-cmp" aria-labelledby="pt-cmp-title">
+      <header class="pt-cmp__intro">
+        <h1 id="pt-cmp-title" class="pt-cmp__title">Compare every plan</h1>
+        <p class="pt-cmp__lede">All the details in one place. Scroll the table sideways on small screens; plan names stay pinned to the top.</p>
+      </header>
+
+      <section class="pt-cmp__scroll" aria-labelledby="pt-cmp-caption" tabindex="0">
+        <table class="pt-cmp__table">
+          <caption id="pt-cmp-caption" class="pt-cmp__caption">Plan features compared, prices per user per month</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="pt-cmp__corner">Features</th>
+              <th scope="col">
+                <span class="pt-cmp__plan">Free</span>
+                <span class="pt-cmp__cost">$0</span>
+                <a class="pt-cmp__cta" href="#plan-free">Get started<span class="pt-cmp__sr"> with Free</span></a>
+              </th>
+              <th scope="col" class="is-hot">
+                <span class="pt-cmp__tag">Recommended</span>
+                <span class="pt-cmp__plan">Team</span>
+                <span class="pt-cmp__cost">$15</span>
+                <a class="pt-cmp__cta pt-cmp__cta--hot" href="#plan-team">Start trial<span class="pt-cmp__sr"> of Team</span></a>
+              </th>
+              <th scope="col">
+                <span class="pt-cmp__plan">Scale</span>
+                <span class="pt-cmp__cost">$35</span>
+                <a class="pt-cmp__cta" href="#plan-scale">Start trial<span class="pt-cmp__sr"> of Scale</span></a>
+              </th>
+              <th scope="col">
+                <span class="pt-cmp__plan">Enterprise</span>
+                <span class="pt-cmp__cost pt-cmp__cost--text">Custom</span>
+                <a class="pt-cmp__cta" href="#plan-enterprise">Contact sales<span class="pt-cmp__sr"> about Enterprise</span></a>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="pt-cmp__group">
+              <th scope="colgroup" colspan="5"><span>Workspace</span></th>
+            </tr>
+            <tr>
+              <th scope="row">Members</th>
+              <td>Up to 3</td>
+              <td class="is-hot">Up to 50</td>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">Projects</th>
+              <td>5</td>
+              <td class="is-hot">Unlimited</td>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">File storage</th>
+              <td>1 GB</td>
+              <td class="is-hot">100 GB</td>
+              <td>1 TB</td>
+              <td>Custom</td>
+            </tr>
+            <tr>
+              <th scope="row">Guest access</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+
+            <tr class="pt-cmp__group">
+              <th scope="colgroup" colspan="5"><span>Planning</span></th>
+            </tr>
+            <tr>
+              <th scope="row">Boards and lists</th>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Timeline view</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Automations per month</th>
+              <td>100</td>
+              <td class="is-hot">5,000</td>
+              <td>50,000</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">Workload planning</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+
+            <tr class="pt-cmp__group">
+              <th scope="colgroup" colspan="5"><span>Security and support</span></th>
+            </tr>
+            <tr>
+              <th scope="row">Two-factor authentication</th>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Single sign-on (SAML)</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+              <td><svg class="pt-cmp__yes" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg><span class="pt-cmp__sr">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Audit log</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot">30 days</td>
+              <td>1 year</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">Support</th>
+              <td>Help centre</td>
+              <td class="is-hot">Email, 24 h</td>
+              <td>Chat, 4 h</td>
+              <td>Dedicated manager</td>
+            </tr>
+            <tr>
+              <th scope="row">Uptime SLA</th>
+              <td><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td class="is-hot"><svg class="pt-cmp__no" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 10h8"/></svg><span class="pt-cmp__sr">Not included</span></td>
+              <td>99.9%</td>
+              <td>99.99%</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+    <!-- snippet:end -->
+  </main>
+</body>
+</html>
