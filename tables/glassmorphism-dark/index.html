@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Dark glassmorphism pricing table</title>
+  <meta name="description" content="Dark glassmorphism pricing cards with frosted backdrop blur, a glowing gradient border on the featured plan and soft CSS gradient blobs. Includes a solid fallback where backdrop-filter is missing.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- snippet:start -->
+    <section class="pt-glass" aria-labelledby="pt-glass-title">
+      <div class="pt-glass__blobs" aria-hidden="true">
+        <span class="pt-glass__blob pt-glass__blob--one"></span>
+        <span class="pt-glass__blob pt-glass__blob--two"></span>
+        <span class="pt-glass__blob pt-glass__blob--three"></span>
+      </div>
+
+      <header class="pt-glass__intro">
+        <p class="pt-glass__chip">Cloud music studio</p>
+        <h1 id="pt-glass-title" class="pt-glass__title">Make the record, <span>skip the hardware</span></h1>
+        <p class="pt-glass__lede">Record, mix and master in the browser. Every plan includes lossless exports and a 30-day sound library trial.</p>
+      </header>
+
+      <div class="pt-glass__grid">
+        <article class="pt-glass__card" aria-labelledby="pt-glass-creator">
+          <h2 id="pt-glass-creator" class="pt-glass__name">Creator</h2>
+          <p class="pt-glass__price"><span class="pt-glass__amount">$9</span><span class="pt-glass__per">/ month</span></p>
+          <p class="pt-glass__desc">Sketch ideas and finish your first tracks.</p>
+          <ul class="pt-glass__list">
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>16 tracks per project</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>20 GB cloud storage</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>WAV and MP3 export</li>
+            <li class="is-off"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg><span class="pt-glass__sr">Not included:</span> Stem export</li>
+          </ul>
+          <a class="pt-glass__btn" href="#plan-creator">Start creating</a>
+        </article>
+
+        <article class="pt-glass__card pt-glass__card--glow" aria-labelledby="pt-glass-studio">
+          <p class="pt-glass__badge">Most loved</p>
+          <h2 id="pt-glass-studio" class="pt-glass__name">Studio</h2>
+          <p class="pt-glass__price"><span class="pt-glass__amount">$29</span><span class="pt-glass__per">/ month</span></p>
+          <p class="pt-glass__desc">Full sessions with collaborators anywhere.</p>
+          <ul class="pt-glass__list">
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Unlimited tracks</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>200 GB cloud storage</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Stem export and mastering</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>5 live collaborators</li>
+          </ul>
+          <a class="pt-glass__btn pt-glass__btn--glow" href="#plan-studio">Go Studio</a>
+        </article>
+
+        <article class="pt-glass__card" aria-labelledby="pt-glass-label">
+          <h2 id="pt-glass-label" class="pt-glass__name">Label</h2>
+          <p class="pt-glass__price"><span class="pt-glass__amount">$59</span><span class="pt-glass__per">/ month</span></p>
+          <p class="pt-glass__desc">Rosters, releases and rights in one place.</p>
+          <ul class="pt-glass__list">
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Everything in Studio</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>2 TB cloud storage</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>10 artist workspaces</li>
+            <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7"/></svg>Release splits and reports</li>
+          </ul>
+          <a class="pt-glass__btn" href="#plan-label">Talk to us</a>
+        </article>
+      </div>
+    </section>
+    <!-- snippet:end -->
+  </main>
+</body>
+</html>
