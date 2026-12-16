@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- This page is built by scripts/build.mjs from gallery/template.html, collection.json and tables/.
+     Edit those sources and run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pricing Tables Collection: {{COUNT}} HTML and CSS pricing table designs</title>
+  <meta name="description" content="{{COUNT}} free, responsive and accessible pricing table designs in plain HTML and CSS: monthly/yearly toggle, PKR/USD currency switch, comparison table, glassmorphism, agency and freelancer pricing. Live previews with copy buttons.">
+  <link rel="canonical" href="https://asimcreative.github.io/pricing-tables-collection/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pricing Tables Collection">
+  <meta property="og:title" content="Pricing Tables Collection: {{COUNT}} HTML and CSS pricing table designs">
+  <meta property="og:description" content="Responsive, accessible pricing tables in plain HTML, CSS and a little vanilla JS. Preview them live and copy the code.">
+  <meta property="og:url" content="https://asimcreative.github.io/pricing-tables-collection/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pricing Tables Collection">
+  <meta name="twitter:description" content="{{COUNT}} responsive, accessible pricing table designs in plain HTML and CSS. Live previews and copy buttons.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 22V10h8a4 4 0 010 8h-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="gallery/gallery.css">
+</head>
+<body>
+  <a class="g-skip" href="#designs">Skip to the designs</a>
+
+  <header class="g-hero">
+    <div class="g-wrap">
+      <p class="g-kicker">Open source &middot; MIT licence &middot; No frameworks</p>
+      <h1 class="g-title">Pricing Tables Collection</h1>
+      <p class="g-lede">{{COUNT}} responsive, accessible pricing table designs in plain HTML and modern CSS, with a few lines of vanilla JS only where a toggle or estimator needs it. Preview each one live, then copy the HTML, CSS and JS straight into your project.</p>
+      <ul class="g-points">
+        <li>No dependencies or CDNs</li>
+        <li>Keyboard and screen reader friendly</li>
+        <li>Respects reduced motion</li>
+        <li>Each design is self-contained</li>
+      </ul>
+      <p class="g-links">
+        <a class="g-button" href="https://github.com/asimcreative/pricing-tables-collection">View on GitHub</a>
+        <a class="g-button g-button--ghost" href="#designs">Browse designs</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="designs" class="g-wrap g-main" tabindex="-1">
+    <div class="g-bar">
+      <h2 class="g-heading">All designs</h2>
+      <div class="g-filters" role="group" aria-label="Filter designs by tag">
+        <button type="button" class="g-filter" data-tag="" aria-pressed="true">all</button>
+{{FILTERS}}
+      </div>
+    </div>
+
+    <ul class="g-grid">
+{{CARDS}}
+    </ul>
+
+    <p class="g-sr" role="status" id="g-status"></p>
+  </main>
+
+  <footer class="g-footer">
+    <div class="g-wrap">
+      <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. Released under the MIT licence.</p>
+      <p><a href="https://github.com/asimcreative/pricing-tables-collection">Source code on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="g-sources">{{SOURCES}}</script>
+  <script src="gallery/gallery.js"></script>
+</body>
+</html>
