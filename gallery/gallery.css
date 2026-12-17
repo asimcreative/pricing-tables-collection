@@ -63,7 +63,7 @@ button:focus-visible {
 }
 
 .g-wrap {
-  width: min(78rem, 100% - 2.5rem);
+  width: calc(100% - 2 * clamp(1.25rem, 3vw, 3rem));
   margin-inline: auto;
 }
 
@@ -325,6 +325,24 @@ button:focus-visible {
   border-color: #16a34a;
   background: #16a34a;
   color: #fff;
+}
+
+/* About and FAQ */
+.g-about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 3rem);
+  margin-top: 4rem;
+}
+
+.g-about p {
+  margin: 0.75rem 0 0;
+  color: var(--g-muted);
+}
+
+.g-faq h3 {
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
 }
 
 /* Footer */
