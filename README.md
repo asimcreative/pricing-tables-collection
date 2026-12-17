@@ -1,6 +1,6 @@
-# Pricing Tables Collection
+# Pricing Tables Collection: 10 free HTML and CSS pricing table templates
 
-Ten responsive, accessible **pricing table designs** in plain HTML, modern CSS and a few lines of vanilla JavaScript where a toggle or calculator needs it. No frameworks, no CDN, no web fonts, no build step to use them. Preview each design live, press **Copy HTML**, **Copy CSS** (and **Copy JS**) and paste it into your project.
+Pricing Tables Collection is a free, open-source set of ten responsive, accessible **pricing table designs** in plain HTML, modern CSS and a few lines of vanilla JavaScript where a toggle or calculator needs it. No frameworks, no CDN, no web fonts, no build step to use them. Preview each design live, press **Copy HTML**, **Copy CSS** (and **Copy JS**) and paste it into your project. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Live demo:** <https://asimcreative.github.io/pricing-tables-collection/>
 
@@ -8,6 +8,12 @@ Ten responsive, accessible **pricing table designs** in plain HTML, modern CSS a
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 ![HTML and CSS](https://img.shields.io/badge/made%20with-HTML%20%2B%20CSS-orange.svg)
 [![CI](https://github.com/asimcreative/pricing-tables-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pricing-tables-collection/actions/workflows/ci.yml)
+
+```bash
+git clone https://github.com/asimcreative/pricing-tables-collection.git
+```
+
+![Pricing Tables Collection gallery showing live previews of the SaaS three-tier and monthly/yearly toggle pricing tables with copy buttons](docs/screenshot.png)
 
 Each design has its own look (palette, type, layout and details), not one card recoloured ten times. Icons and illustrations are inline SVG drawn for this project, so there are no images to license.
 
@@ -92,6 +98,32 @@ Current versions of Chrome, Edge, Firefox and Safari (desktop and mobile). Newer
 - `backdrop-filter` sits inside `@supports`; without it the glass cards become solid dark cards.
 - CSS `content` alt text (`content: "\2713" / ""`) falls back to the plain declaration in older browsers.
 - `position: sticky` in the comparison table degrades to a normal scrolling table.
+
+## FAQ
+
+### Are these pricing tables free to use?
+
+Yes. The collection is MIT licensed, so you can use the designs in personal and commercial projects.
+
+### Do I need a framework, CDN or build step?
+
+No. Each design is plain HTML and CSS, with a few lines of vanilla JavaScript only where a toggle, form or estimator needs it. There are no CDNs, web fonts or runtime dependencies.
+
+### Do the pricing tables work without JavaScript?
+
+Yes. The default prices are in the markup, and controls that need JavaScript stay hidden until the script runs.
+
+### How do I add a pricing table to my website?
+
+Press **Copy HTML** in the gallery and paste the section where your pricing should go, press **Copy CSS** and add it to your stylesheet, and if the design has a **Copy JS** button, add that script just before `</body>`.
+
+### Can I show prices in Pakistani rupees?
+
+Yes. The PKR / USD currency switch formats plain numbers with `Intl.NumberFormat` for `en-PK` and `en-US`. The dollar values are example conversions, so set your own.
+
+### Does the enterprise contact form send data?
+
+No. The demo script only shows a thank-you message. Point the form at your own endpoint or replace the submit handler.
 
 ## Contributing
 
