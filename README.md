@@ -7,6 +7,7 @@ Ten responsive, accessible **pricing table designs** in plain HTML, modern CSS a
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)
 ![HTML and CSS](https://img.shields.io/badge/made%20with-HTML%20%2B%20CSS-orange.svg)
+[![CI](https://github.com/asimcreative/pricing-tables-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pricing-tables-collection/actions/workflows/ci.yml)
 
 Each design has its own look (palette, type, layout and details), not one card recoloured ten times. Icons and illustrations are inline SVG drawn for this project, so there are no images to license.
 
