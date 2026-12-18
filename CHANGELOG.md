@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Monthly / yearly toggle: the copy says yearly billing saves 20% on every plan, but Basic went from $12 to $10 a month, a 16.7% saving. Basic is now $15 monthly or $12 a month billed yearly ($144), and a test checks every plan against the advertised saving and yearly total.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.
