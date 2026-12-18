@@ -157,3 +157,18 @@ test('gallery: SEO tags, canonical URL and credit', () => {
   assert.equal(elements(html, 'h2').length >= 1, true, 'needs section headings');
   assert.match(html, /class="g-skip" href="#designs"/, 'needs a skip link');
 });
+
+test('billing-toggle: every plan really saves the advertised 20% when billed yearly', () => {
+  const html = pages().find((page) => page.name === 'tables/billing-toggle/index.html').html;
+  assert.match(html, /save 20% on every plan/);
+  const money = (text) => Number(text.replace(/[^\d.]/g, ''));
+  const amounts = [...html.matchAll(/class="pt-bill__amount" data-monthly="([^"]+)" data-yearly="([^"]+)"/g)];
+  const totals = [...html.matchAll(/data-yearly="Billed ([^"]+) once a year"/g)].map((m) => money(m[1]));
+  assert.ok(amounts.length >= 2, 'expected plan prices');
+  assert.equal(totals.length, amounts.length);
+  amounts.forEach(([, monthly, yearly], index) => {
+    const saving = 1 - money(yearly) / money(monthly);
+    assert.ok(saving >= 0.2 - 1e-9, `${monthly} -> ${yearly} saves only ${(saving * 100).toFixed(1)}%`);
+    assert.equal(totals[index], money(yearly) * 12, `yearly total for ${yearly} per month`);
+  });
+});
