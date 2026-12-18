@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - Monthly / yearly toggle: the copy says yearly billing saves 20% on every plan, but Basic went from $12 to $10 a month, a 16.7% saving. Basic is now $15 monthly or $12 a month billed yearly ($144), and a test checks every plan against the advertised saving and yearly total.
+- README screenshot retaken so it shows the corrected Basic price.
 
 ## 1.0.0 - 2026-12-16
 
