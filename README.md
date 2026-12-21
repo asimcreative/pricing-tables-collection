@@ -37,7 +37,7 @@ Every design:
 - Lives in its own folder (`index.html` + `style.css`, plus `script.js` only when it needs one) and shares nothing with the others.
 - Uses semantic markup: a `<section>` with a heading, one `<article>` or list item per plan, real lists for features and a real `<table>` for comparisons.
 - Gives icons a text alternative (*Not included:* before crossed-out features) and hides purely decorative SVG from screen readers.
-- Has visible `:focus-visible` styles, AA colour contrast and a `prefers-reduced-motion` override for every transition and animation.
+- Has visible `:focus-visible` styles, AA colour contrast and a `prefers-reduced-motion` override for every transition and animation. The selected option of each switch stays visible in Windows high contrast mode (`forced-colors`).
 - Works without JavaScript: the default prices are in the markup and JS-only controls stay hidden until the script runs.
 - Uses class names with a short prefix (`pt-saas__`, `pt-bill__` ...) so it will not clash with your existing CSS.
 

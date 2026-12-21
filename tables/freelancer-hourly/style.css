@@ -342,3 +342,16 @@ body {
     transition: none;
   }
 }
+
+/* Windows high contrast removes backgrounds, so the selected option needs system colours */
+@media (forced-colors: active) {
+  .pt-hourly__options input:checked + label {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .pt-hourly__options input:checked + label span {
+    color: inherit;
+  }
+}
