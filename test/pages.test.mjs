@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { manifest, pages, tags, elements, textOf, ids, markupOnly, tableFiles } from './helpers.mjs';
+import { runInNewContext } from 'node:vm';
+import { read, manifest, pages, tags, elements, textOf, ids, markupOnly, tableFiles } from './helpers.mjs';
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
 
@@ -175,4 +176,33 @@ test('billing-toggle: every plan really saves the advertised 20% when billed yea
     assert.ok(saving >= 0.2 - 1e-9, `${monthly} -> ${yearly} saves only ${(saving * 100).toFixed(1)}%`);
     assert.equal(totals[index], money(yearly) * 12, `yearly total for ${yearly} per month`);
   });
+});
+
+test('enterprise-contact: a name of spaces is refused and an old confirmation is cleared', () => {
+  const listeners = {};
+  const status = { textContent: '' };
+  const nameField = { value: '', error: '', setCustomValidity(message) { this.error = message; } };
+  const form = {
+    elements: { name: nameField },
+    querySelector: () => status,
+    addEventListener: (type, handler) => { listeners[type] = handler; },
+    checkValidity: () => nameField.value !== '' && nameField.error === '',
+    reportValidity() {},
+    reset: () => { nameField.value = ''; },
+  };
+  runInNewContext(read('tables', 'enterprise-contact', 'script.js'), { document: { querySelectorAll: () => [form] } });
+  const type = (value) => { nameField.value = value; listeners.input(); };
+  const submit = () => listeners.submit({ preventDefault() {} });
+
+  type('   ');
+  submit();
+  assert.equal(nameField.error, 'Enter your full name.');
+  assert.equal(status.textContent, '');
+
+  type(' Sana  Khan ');
+  submit();
+  assert.match(status.textContent, /^Thanks Sana, /);
+
+  type('B');
+  assert.equal(status.textContent, '', 'the confirmation belongs to the request already sent');
 });

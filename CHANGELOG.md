@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - Monthly / yearly toggle: the copy says yearly billing saves 20% on every plan, but Basic went from $12 to $10 a month, a 16.7% saving. Basic is now $15 monthly or $12 a month billed yearly ($144), and a test checks every plan against the advertised saving and yearly total.
 - Billing toggle, currency switch, hourly estimator and the gallery's tag filter: the selected option looked the same as the others in Windows high contrast mode, which removes background colours. It now uses the system highlight colours there.
+- Enterprise contact form: a name made of spaces only was accepted and answered with "Thanks , a specialist will reply". It is refused with a message now. The confirmation is also cleared when the visitor starts a new request, instead of staying next to an incomplete form.
 - README screenshot retaken so it shows the corrected Basic price.
 
 ## 1.0.0 - 2026-12-16
