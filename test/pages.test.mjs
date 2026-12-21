@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
-import { manifest, pages, tags, elements, textOf, ids, markupOnly, tableFiles } from './helpers.mjs';
+import { read, manifest, pages, tags, elements, textOf, ids, markupOnly, tableFiles } from './helpers.mjs';
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
 
