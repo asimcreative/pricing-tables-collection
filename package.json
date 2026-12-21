@@ -1,6 +1,6 @@
 {
   "name": "pricing-tables-collection",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ten responsive, accessible pricing table designs in plain HTML, modern CSS and a little vanilla JS. Monthly/yearly toggle, PKR/USD switch, comparison table and more. No frameworks, no CDN.",
   "private": true,
   "type": "module",
