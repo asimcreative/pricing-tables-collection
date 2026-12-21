@@ -121,6 +121,10 @@ for (const { slug } of manifest) {
     if (/\b(transition|animation)\s*:/.test(css)) {
       assert.match(css, /@media \(prefers-reduced-motion: reduce\)/, 'motion needs a reduced-motion override');
     }
+    if (/:checked\s*\+/.test(css)) {
+      // The radio itself is visually hidden, and high contrast mode drops the label's background.
+      assert.match(css, /@media \(forced-colors: active\) \{\s*[^{}]*:checked \+ [^{}]*\{[^}]*Highlight;/, 'the selected option needs a forced-colors style');
+    }
 
     if (js !== null) {
       assert.doesNotMatch(js, /\bfetch\s*\(|XMLHttpRequest|navigator\.sendBeacon|WebSocket|\beval\s*\(/, 'no network calls or eval');

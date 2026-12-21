@@ -374,3 +374,12 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* Windows high contrast removes backgrounds, so the selected option needs system colours */
+@media (forced-colors: active) {
+  .g-filter[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

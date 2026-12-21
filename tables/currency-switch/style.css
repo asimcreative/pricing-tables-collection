@@ -304,3 +304,12 @@ body {
     animation: none;
   }
 }
+
+/* Windows high contrast removes backgrounds, so the selected option needs system colours */
+@media (forced-colors: active) {
+  .pt-cur__choices input:checked + label {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

@@ -270,3 +270,12 @@ body {
     animation: none;
   }
 }
+
+/* Windows high contrast removes backgrounds, so the selected option needs system colours */
+@media (forced-colors: active) {
+  .pt-bill__radio:checked + .pt-bill__option {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
