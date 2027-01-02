@@ -206,3 +206,12 @@ test('enterprise-contact: a name of spaces is refused and an old confirmation is
   type('B');
   assert.equal(status.textContent, '', 'the confirmation belongs to the request already sent');
 });
+
+test('feature comparison: the scroll region is released for printing', () => {
+  const css = read('tables/feature-comparison/style.css').replace(/\r\n/g, '\n');
+  const print = css.slice(css.indexOf('@media print'));
+  assert.ok(css.includes('@media print'), 'needs print styles');
+  assert.match(print, /\.pt-cmp__scroll \{[^}]*max-height: none;[^}]*overflow: visible;/);
+  assert.match(print, /\.pt-cmp__table \{[^}]*min-width: 0;/);
+  assert.match(print, /thead th\.pt-cmp__corner \{[^}]*position: static;/);
+});

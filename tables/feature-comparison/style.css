@@ -267,3 +267,20 @@ body {
     transition: none;
   }
 }
+
+/* Paper cannot scroll: print the whole table, not just the part inside the scroll region */
+@media print {
+  .pt-cmp__scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .pt-cmp__table {
+    min-width: 0;
+  }
+
+  .pt-cmp__table thead th,
+  .pt-cmp__table thead th.pt-cmp__corner {
+    position: static;
+  }
+}
